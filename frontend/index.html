@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniPitch AI — Retro Bento Dashboard</title>
+  <meta name="description" content="AI Startup Pitch Deck & Architecture Synthesizer featuring retro-brutalist bento grid dashboard layout.">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js, Mermaid.js & html2pdf.js CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body class="theme-retro-paper">
+  
+  <!-- Header -->
+  <header class="app-header bento-nav">
+    <div class="logo-group">
+      <div class="logo-icon-wrapper">
+        <span class="logo-icon">⚡</span>
+      </div>
+      <div>
+        <h1 class="logo-title">OmniPitch <span class="badge-ai">BENTO AI</span></h1>
+        <p class="logo-subtitle">Startup Pitch Deck & Cloud Architecture Synthesizer</p>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Theme Switcher -->
+      <select id="themeSelect" class="theme-select-dropdown">
+        <option value="theme-retro-paper">📜 Retro Paper</option>
+        <option value="theme-cyber-dark">🌙 Cyber Dark</option>
+        <option value="theme-neon-bento">⚡ Neon Bento</option>
+      </select>
+
+      <button id="playAudioBtn" class="btn-secondary" title="Listen to 30s Elevator Pitch">
+        <span class="btn-icon">🎧</span> Audio Pitch
+      </button>
+
+      <button id="coldEmailBtn" class="btn-secondary" title="Generate Investor Cold Email">
+        <span class="btn-icon">📧</span> Cold Email
+      </button>
+
+      <button id="vcQaBtn" class="btn-secondary" title="Mock VC Q&A Interview">
+        <span class="btn-icon">🏢</span> VC Q&A
+      </button>
+
+      <button id="historyBtn" class="btn-secondary" title="View Saved Decks History">
+        <span class="btn-icon">🕒</span> Saved Decks
+      </button>
+
+      <button id="exportPdfBtn" class="btn-secondary">
+        <span class="btn-icon">📄</span> Export PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+    
+    <!-- Hero Prompt Card Section -->
+    <section class="prompt-section bento-card bento-hero">
+      <div class="hero-header-bar">
+        <span class="mono-tag">SYNTHESIZE CONCEPT</span>
+        <span class="badge-pill">AI POWERED</span>
+      </div>
+      <h2 class="section-heading">Transform Ideas Into Technical Bento Decks</h2>
+      <p class="section-desc">Type your business idea below to stream live financial projections, target market personas, tech stack matrix, and cloud architecture.</p>
+      
+      <form id="deckForm" class="prompt-form">
+        <div class="input-wrapper">
+          <div class="input-field-container">
+            <span class="input-icon">💡</span>
+            <input 
+              type="text" 
+              id="ideaInput" 
+              placeholder="e.g. Autonomous AI Drone Delivery network for emergency medical supplies"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" id="generateBtn" class="btn-primary">
+            <span class="btn-text">Synthesize Bento Deck</span>
+            <span class="btn-icon">⚡</span>
+          </button>
+        </div>
+      </form>
+      
+      <!-- Preset Quick Pills -->
+      <div class="quick-pills">
+        <span class="pill-label">PRESETS:</span>
+        <button class="pill-btn" data-idea="AI-Powered Smart Plant & Garden Care Assistant">🌱 Smart Garden AI</button>
+        <button class="pill-btn" data-idea="Autonomous Code Vulnerability & Security Scanner">🛡️ DevSecOps Scanner</button>
+        <button class="pill-btn" data-idea="On-Demand Micro-Drone Emergency Medical Delivery">🚁 Emergency Drone Fleet</button>
+        <button class="pill-btn" data-idea="B2B AI Resume & Portfolio Video Synthesizer">📹 Video Portfolio AI</button>
+      </div>
+    </section>
+
+    <!-- Stream Status Bar -->
+    <div id="streamStatus" class="stream-status bento-card hidden">
+      <div class="spinner"></div>
+      <span id="statusText">Synthesizing...</span>
+    </div>
+
+    <!-- Presentation & Bento Workspace -->
+    <section id="deckWorkspace" class="deck-workspace hidden">
+      
+      <!-- Bento Board Workspace Grid -->
+      <div id="bentoBoardContainer" class="bento-board-grid">
+        
+        <!-- CARD 1: SIMPLE AND POWERFUL (Executive Summary & Code Box) -->
+        <article class="bento-card bento-col-6 bento-card-interactive" id="bento-card-1">
+          <div class="bento-card-header">
+            <h3 class="bento-header-title">SIMPLE AND POWERFUL</h3>
+            <div class="header-card-actions">
+              <button class="card-refresh-btn" data-slide="slide_1" title="Re-synthesize Card 1">🔄</button>
+              <span class="bento-card-number">01</span>
+            </div>
+          </div>
+
+          <div class="bento-card-body">
+            <p id="b-s1-tagline" class="bento-lead-text editable-field" contenteditable="true" title="Click to edit text">
+              From notebook to production, prototype, iterate, and deploy your startup concept with OmniPitch AI.
+            </p>
+            <p class="bento-sub-text">Getting started is as easy as pip install...</p>
+
+            <!-- Terminal Code Box (Matching Reference Image) -->
+            <div class="terminal-box">
+              <div class="terminal-header">
+                <span class="term-dot red"></span>
+                <span class="term-dot yellow"></span>
+                <span class="term-dot green"></span>
+                <span class="term-title">terminal — python</span>
+              </div>
+              <div class="terminal-body">
+                <div class="term-line prompt-line">&gt; pip install omnipitch-ai</div>
+                <div class="term-line progress-line">[==========================&gt;] 100%</div>
+                <div class="term-line code-comment"># Synthesize startup concept</div>
+                <div class="term-line code-line"><span class="code-keyword">import</span> omnipitch</div>
+                <div class="term-line code-line">client = omnipitch.<span class="code-func">Client</span>(provider=<span class="code-str">"groq"</span>)</div>
+                <div class="term-line code-line" id="termCodeIdea">c = client.<span class="code-func">synthesize</span>(<span class="code-str">"Emergency Drone Fleet"</span>)</div>
+                <div class="term-line code-line">c.<span class="code-func">generate_bento_deck</span>()</div>
+              </div>
+            </div>
+
+            <!-- Problem & Solution Sub-boxes -->
+            <div class="bento-subgrid-2 margin-top-md">
+              <div class="bento-inner-box box-danger">
+                <span class="inner-box-tag">THE PROBLEM</span>
+                <p id="b-s1-problem" class="editable-field" contenteditable="true" title="Click to edit text">Waiting for AI generation...</p>
+              </div>
+
+              <div class="bento-inner-box box-accent">
+                <span class="inner-box-tag">THE SOLUTION</span>
+                <p id="b-s1-solution" class="editable-field" contenteditable="true" title="Click to edit text">Waiting for AI generation...</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: FULL FEATURED (Target Market & Personas) -->
+        <article class="bento-card bento-col-6 bento-card-interactive" id="bento-card-2">
+          <div class="bento-card-header">
+            <h3 class="bento-header-title">FULL FEATURED</h3>
+            <div class="header-card-actions">
+              <button class="card-refresh-btn" data-slide="slide_2" title="Re-synthesize Card 2">🔄</button>
+              <span class="bento-card-number">02</span>
+            </div>
+          </div>
+
+          <div class="bento-card-body">
+            <p class="bento-lead-text">Everything you need for market validation & user persona targeting:</p>
+
+            <div id="b-s2-market" class="bento-stat-pill">
+              <span class="stat-pill-label">ESTIMATED MARKET TAM:</span>
+              <span class="stat-pill-val editable-field" id="tamValue" contenteditable="true">$14.8B Global Opportunity</span>
+            </div>
+
+            <!-- Checklist matching reference image style -->
+            <div class="bento-checklist">
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>User Persona Profiling</span>
+              </div>
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>Competitive Moat & Differentiators</span>
+              </div>
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>Automated Financial Modeling</span>
+              </div>
+              <div class="check-item">
+                <span class="check-icon">✓</span>
+                <span>SOC II Type I Cloud Compliance</span>
+              </div>
+            </div>
+
+            <div class="bento-sub-header margin-top-sm">USER PERSONAS</div>
+            <div id="b-s2-personas" class="bento-personas-container">
+              <!-- Dynamic Personas -->
+            </div>
+
+            <div class="bento-sub-header margin-top-sm">2x2 COMPETITIVE QUADRANT</div>
+            <div id="bentoMatrixContainer" class="bento-matrix-box">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="bento-sub-header margin-top-sm">DIFFERENTIATORS</div>
+            <ul id="b-s2-diffs" class="bento-value-list compact">
+              <!-- Dynamic Differentiators -->
+            </ul>
+          </div>
+        </article>
+
+        <!-- CARD 3: SPEAKS YOUR LANGUAGE (Tech Stack Badge Grid) -->
+        <article class="bento-card bento-col-6 bento-card-interactive" id="bento-card-3">
+          <div class="bento-card-header">
+            <h3 class="bento-header-title">SPEAKS YOUR LANGUAGE</h3>
+            <div class="header-card-actions">
+              <button class="card-refresh-btn" data-slide="slide_4" title="Re-synthesize Card 3">🔄</button>
+              <span class="bento-card-number">03</span>
+            </div>
+          </div>
+
+          <div class="bento-card-body">
+            <p class="bento-lead-text">Production tech stack tailored specifically for your application infrastructure:</p>
+
+            <!-- Language / Tech Badge Grid matching reference image -->
+            <div class="tech-grid-container" id="b-s4-techgrid">
+              <div class="tech-box">JS</div>
+              <div class="tech-box">Python</div>
+              <div class="tech-box">FastAPI</div>
+              <div class="tech-box">Docker</div>
+              <div class="tech-box">Groq</div>
+              <div class="tech-box highlight">+</div>
+            </div>
+
+            <div class="bento-sub-header margin-top-md">STACK COMPONENTS</div>
+            <ul id="b-s4-techstack" class="bento-tech-tags">
+              <!-- Dynamic Tech Stack List -->
+            </ul>
+          </div>
+        </article>
+
+        <!-- CARD 4: FREE & SCALABLE (Financial Projections & Receipt) -->
+        <article class="bento-card bento-col-6 bento-card-interactive" id="bento-card-4">
+          <div class="bento-card-header">
+            <h3 class="bento-header-title">FREE & SCALABLE</h3>
+            <div class="header-card-actions">
+              <button class="card-refresh-btn" data-slide="slide_3" title="Re-synthesize Card 4">🔄</button>
+              <span class="bento-card-number">04</span>
+            </div>
+          </div>
+
+          <div class="bento-card-body">
+            <div class="receipt-row-layout">
+              <div class="receipt-text-side">
+                <p class="bento-lead-text">Open source foundation with tier-based SaaS revenue scaling:</p>
+                <div class="metric-badge-box">
+                  <span class="metric-label">REVENUE DRIVER</span>
+                  <span id="b-s3-driver" class="metric-value">Tiered Subscriptions + API Usage</span>
+                </div>
+              </div>
+
+              <!-- Retro Receipt Graphic -->
+              <div class="retro-receipt">
+                <div class="receipt-top-edge"></div>
+                <div class="receipt-body">
+                  <span class="receipt-label">SEED COST</span>
+                  <span class="receipt-price" id="seedCostValue">$500K</span>
+                  <span class="receipt-sub">CAPITAL NEEDED</span>
+                </div>
+                <div class="receipt-bottom-edge"></div>
+              </div>
+            </div>
+
+            <!-- Financial Simulator Sliders -->
+            <div class="financial-sliders-box margin-top-sm">
+              <div class="slider-group">
+                <label>ARPU Multiplier: <span id="arpuVal">1.0x</span></label>
+                <input type="range" id="sliderArpu" min="0.5" max="3.0" step="0.1" value="1.0">
+              </div>
+              <div class="slider-group">
+                <label>User Growth Speed: <span id="growthVal">1.0x</span></label>
+                <input type="range" id="sliderGrowth" min="0.5" max="2.5" step="0.1" value="1.0">
+              </div>
+            </div>
+
+            <div class="chart-container bento-chart margin-top-md">
+              <canvas id="bentoFinancialChart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 5: INTEGRATED ARCHITECTURE & ROADMAP -->
+        <article class="bento-card bento-col-12 bento-card-interactive" id="bento-card-5">
+          <div class="bento-card-header">
+            <h3 class="bento-header-title">INTEGRATED ARCHITECTURE</h3>
+            <div class="header-card-actions">
+              <button class="card-refresh-btn" data-slide="slide_5" title="Re-synthesize Card 5">🔄</button>
+              <span class="bento-card-number">05</span>
+            </div>
+          </div>
+
+          <div class="bento-card-body">
+            <p class="bento-lead-text">
+              Transform your technical vision into interactive cloud blueprints paired with a strategic go-to-market execution roadmap.
+            </p>
+
+            <div class="bento-arch-split">
+              <!-- Mermaid Diagram Box -->
+              <div class="mermaid-wrapper">
+                <div class="wrapper-header">SYSTEM ARCHITECTURE DIAGRAM</div>
+                <div id="bentoMermaidContainer" class="mermaid-box">
+                  <!-- Mermaid rendered live -->
+                </div>
+              </div>
+
+              <!-- GTM Timeline -->
+              <div class="gtm-wrapper">
+                <div class="wrapper-header">GO-TO-MARKET MILESTONES</div>
+                <div id="b-s5-timeline" class="bento-timeline-grid">
+                  <!-- Roadmap milestones inserted live -->
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-cta-banner margin-top-md">
+              <span class="cta-icon">🚀</span>
+              <h4 id="b-s5-cta">Ready to scale this concept? Join our seed funding round!</h4>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer bento-card">
+    <p>OmniPitch AI Bento • Quadcore</p>
+  </footer>
+
+  <!-- VC Q&A Mock Interview Modal -->
+  <div id="vcQaModal" class="modal-overlay hidden">
+    <div class="modal-card bento-card">
+      <div class="modal-header">
+        <h3>🏢 Mock VC Q&A Interview</h3>
+        <button id="closeVcQaBtn" class="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body" id="vcQaContent">
+        <!-- Dynamic VC Q&A -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cold Email Modal -->
+  <div id="coldEmailModal" class="modal-overlay hidden">
+    <div class="modal-card bento-card">
+      <div class="modal-header">
+        <h3>📧 Investor Cold Email Generator</h3>
+        <button id="closeColdEmailBtn" class="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="modal-label">Email Subject:</label>
+        <input type="text" id="emailSubject" class="modal-input" readonly>
+        
+        <label class="modal-label margin-top-sm">Email Body:</label>
+        <textarea id="emailBody" class="modal-textarea" rows="10" readonly></textarea>
+        
+        <button id="copyEmailBtn" class="btn-primary margin-top-md">
+          <span class="btn-icon">📋</span> Copy Cold Email to Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Drawer Modal -->
+  <div id="historyModal" class="modal-overlay hidden">
+    <div class="modal-card bento-card">
+      <div class="modal-header">
+        <h3>🕒 Saved Pitch Decks History</h3>
+        <button id="closeHistoryBtn" class="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="historyList" class="history-list-box">
+          <!-- History items -->
+        </div>
+        <div class="history-actions-row margin-top-md">
+          <button id="exportJsonBtn" class="btn-secondary">📥 Export Deck JSON</button>
+          <label for="importJsonInput" class="btn-secondary import-btn-label">📤 Import Deck JSON</label>
+          <input type="file" id="importJsonInput" accept=".json" class="hidden">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="static/app.js"></script>
+</body>
+</html>

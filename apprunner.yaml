@@ -1,0 +1,18 @@
+version: 1.0
+runtime: python3
+build:
+  commands:
+    build:
+      - pip install --upgrade pip
+      - pip install -r backend/requirements.txt
+run:
+  command: python -m uvicorn main:app --host 0.0.0.0 --port 8000
+  network:
+    port: "8000"
+  env:
+    - name: HOST
+      value: "0.0.0.0"
+    - name: PORT
+      value: "8000"
+    - name: MOCK_MODE_IF_NO_KEY
+      value: "true"

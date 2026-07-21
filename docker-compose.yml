@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  omnipitch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: omnipitch_app
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - LLM_MODEL=gpt-4o-mini
+      - HOST=0.0.0.0
+      - PORT=8000
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
